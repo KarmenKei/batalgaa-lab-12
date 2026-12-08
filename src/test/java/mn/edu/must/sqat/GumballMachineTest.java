@@ -144,4 +144,13 @@ class GumballMachineTest {
         assertEquals(2, machine.getGumballs());
         assertEquals(0, machine.getDispensed());
     }
+
+    @Test
+    void lastSaleClearsCoin() {
+        var machine = new GumballMachine(1);
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+        assertEquals(GumballMachine.State.SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin(), "The last sale must clear the coin");
+    }
 }
